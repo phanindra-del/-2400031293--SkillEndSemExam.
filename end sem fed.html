@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Form</title>
+
+    <style>
+        body {
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 40%;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+        button {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .feedback-box {
+            background: #eef;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Feedback Form</h2>
+
+    <form id="feedbackForm">
+        <label>Student Name</label>
+        <input type="text" id="name" required>
+
+        <label>Roll Number</label>
+        <input type="text" id="roll" required>
+
+        <label>Course</label>
+        <input type="text" id="course" required>
+
+        <label>Feedback</label>
+        <textarea id="feedback" required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Saved Feedback</h3>
+    <div id="feedbackList"></div>
+</div>
+
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+    let course = document.getElementById("course").value;
+    let feedback = document.getElementById("feedback").value;
+
+    let feedbackData = {
+        name: name,
+        roll: roll,
+        course: course,
+        feedback: feedback
+    };
+
+    let allFeedback = JSON.parse(localStorage.getItem("studentFeedback")) || [];
+    allFeedback.push(feedbackData);
+    localStorage.setItem("studentFeedback", JSON.stringify(allFeedback));
+
+    alert("Feedback Submitted Successfully!");
+    document.getElementById("feedbackForm").reset();
+    displayFeedback();
+});
+
+function displayFeedback() {
+    let feedbackList = document.getElementById("feedbackList");
+    feedbackList.innerHTML = "";
+
+    let allFeedback = JSON.parse(localStorage.getItem("studentFeedback")) || [];
+
+    allFeedback.forEach(item => {
+        let box = document.createElement("div");
+        box.className = "feedback-box";
+
+        box.innerHTML = `
+            <strong>${item.name}</strong> (${item.roll})<br>
+            <em>${item.course}</em><br><br>
+            ${item.feedback}
+        `;
+
+        feedbackList.appendChild(box);
+    });
+}
+
+displayFeedback();
+</script>
+
+</body>
+</html>
